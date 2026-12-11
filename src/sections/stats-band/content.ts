@@ -5,7 +5,7 @@
 import type { Stat } from './StatsBand.astro';
 
 export const defaultStats: Stat[] = [
-  { value: '36K+', label: 'Happy clients worldwide' },
-  { value: '94%', label: 'Total download growth' },
-  { value: '64K+', label: 'Projects completed in full' },
+  { value: '0', label: 'Accounts, servers and trackers' },
+  { value: '100%', label: 'Of your data stays on the device' },
+  { value: '2 yrs', label: 'Of history read in one view' },
 ];

@@ -11,10 +11,54 @@
 @import "@fontsource-variable/inter";
 @import "./theme.css";
 
-/* The design specs quote class names in prose; keep Tailwind from turning them into CSS. */
-@source not "../**/DESIGN.md";
+/* Markdown files quote class names in prose; keep Tailwind from turning them into CSS. */
 @source not "../../*.md";
-@source not "../../.aymu";
+
+/*
+ * Scroll entrances. An element marked `data-enter` fades in as it arrives:
+ * bare rises 28px, `="left"` slides in from the left, `="fade"` only fades.
+ * BaseLayout's script hides the ones below the fold and reveals them on the
+ * way in; everything else, and every browser without the script, shows the
+ * element where the server put it.
+ */
+@layer base {
+  [data-enter][data-enter-state='hidden'] {
+    opacity: 0;
+  }
+
+  [data-enter][data-enter-state='hidden']:not([data-enter='fade']) {
+    translate: 0 28px;
+  }
+
+  [data-enter='left'][data-enter-state='hidden'] {
+    translate: -28px 0;
+  }
+
+  [data-motion='on'] [data-enter] {
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Open and close a <details> step smoothly where the browser can size `auto`. */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    [data-steps] details::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.38s cubic-bezier(0.22, 0.8, 0.24, 1),
+        content-visibility 0.38s allow-discrete;
+    }
+
+    [data-steps] details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
 
 @layer base {
   html {

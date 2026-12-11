@@ -10,8 +10,8 @@ const container = 'mx-auto w-[min(78.75rem,100%_-_3.75rem)] min-[810px]:w-[min(7
 
 /** Shared item text sizes. */
 const title24 =
-  'm-0 text-[1.25rem] leading-[1.3] font-semibold tracking-[-0.026rem] text-(--color-ink,#0c1523) min-[810px]:text-[1.5rem] min-[810px]:tracking-[-0.03125rem]';
-const text16 = 'mx-0 mb-0 text-[1rem] leading-[1.6] tracking-[-0.01875rem] text-(--color-ink-muted,#3b4147)';
+  'm-0 text-[1.25rem] leading-[1.3] font-semibold tracking-[-0.026rem] text-(--color-ink,#171226) min-[810px]:text-[1.5rem] min-[810px]:tracking-[-0.03125rem]';
+const text16 = 'mx-0 mb-0 text-[1rem] leading-[1.6] tracking-[-0.01875rem] text-(--color-ink-muted,#3c3550)';
 
 export const layouts = {
   dot: {
@@ -32,7 +32,7 @@ export const layouts = {
     icon: 'tile',
     body: '',
     title:
-      'm-0 text-[1.25rem] leading-[1.3] font-semibold tracking-[-0.01875rem] text-(--color-ink,#0c1523) min-[810px]:leading-[1.7]',
+      'm-0 text-[1.25rem] leading-[1.3] font-semibold tracking-[-0.01875rem] text-(--color-ink,#171226) min-[810px]:leading-[1.7]',
     text: `mt-[0.625rem] ${text16}`,
   },
 } as const;

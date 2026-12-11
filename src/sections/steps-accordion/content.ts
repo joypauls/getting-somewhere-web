@@ -1,25 +1,25 @@
 /**
- * Sample content for the steps accordion (the Home 01 copy). Pages pass their
- * own props; these defaults only make <StepsAccordion /> render on its own.
+ * Sample content for the steps accordion. Pages pass their own props; these
+ * defaults only make <StepsAccordion /> render on its own.
  */
 import type { Step } from './StepsAccordion.astro';
 
-export const defaultTitle = ['Begin the app', 'in a few steps'];
+export const defaultTitle = ['How it', 'works'];
 
 export const defaultText =
-  'Sign up, link your accounts and set your first budget. It only takes minutes, and the app guides you through every step.';
+  'No logging, no onboarding questionnaire, no goal to pick. The app reads what your phone and watch already record, and gets out of the way.';
 
 export const defaultSteps: Step[] = [
   {
-    title: 'Download the app on your phone today',
-    text: "Find Zippy in your phone's app store, install it in seconds and sign up with just your email address and a strong password.",
+    title: 'Give it read access to Apple Health',
+    text: 'One permission request, read-only. Daily totals are reconciled by HealthKit, so a phone and a watch measuring the same walk are not counted twice.',
   },
   {
-    title: 'Link your bank and every card account',
-    text: 'Connect your bank and cards through a secure, read-only link, so every payment shows up in one place within a few minutes.',
+    title: 'Your baselines build from your own record',
+    text: 'Rolling means, medians and distributions are computed over the days that carry samples. Missing days are never zero-filled or interpolated.',
   },
   {
-    title: 'Set a monthly budget and track it live',
-    text: 'Choose how much to spend on each category, and the app warns you before you go over, so the month ends with money to spare.',
+    title: 'Explore the change, at the scale it happens on',
+    text: 'Move between weeks, months and years, and see how far the usual range has shifted since you started.',
   },
 ];

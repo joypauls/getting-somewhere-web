@@ -40,5 +40,33 @@ const props = Astro.props;
       <slot />
     </main>
     <slot name="footer" />
+    <script>
+      // Scroll entrances for every [data-enter] element on the page (styles in
+      // global.css). Only what is still below the fold is hidden: an element that
+      // has already been painted must not be hidden to be animated back in, which
+      // reads as a flicker. If this never runs, nothing is ever hidden.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const fold = window.innerHeight * 0.88;
+        const pending = [...document.querySelectorAll<HTMLElement>('[data-enter]')].filter(
+          (element) => element.getBoundingClientRect().top > fold,
+        );
+        if (pending.length) {
+          for (const element of pending) element.dataset.enterState = 'hidden';
+          void document.body.offsetHeight;
+          document.documentElement.dataset.motion = 'on';
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
+                delete (entry.target as HTMLElement).dataset.enterState;
+                observer.unobserve(entry.target);
+              }
+            },
+            { rootMargin: '0px 0px -5% 0px' },
+          );
+          for (const element of pending) observer.observe(element);
+        }
+      }
+    </script>
   </body>
 </html>

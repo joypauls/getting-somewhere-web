@@ -1,7 +1,7 @@
 // Builds the props of the site-wide sections (header and footer) from src/data/site.ts, so every
 // page passes the same values:
 //   <SiteHeader slot="header" {...getHeaderProps(Astro.url.pathname)} />
-import { contact, footer, footerColumns, headerCta, nav, site, socials } from '../data/site';
+import { footer, footerColumns, headerCta, nav, site, socials } from '../data/site';
 
 export function getHeaderProps(currentPath: string) {
   return {
@@ -26,4 +26,4 @@ export function getFooterProps() {
   };
 }
 
-export { contact, site, socials };
+export { site, socials };

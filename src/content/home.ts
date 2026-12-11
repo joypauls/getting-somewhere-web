@@ -1,180 +1,126 @@
-// Home (landing page): all copy of the page, one object per section, in page order.
-// Brand, menus and footer links live in src/data/site.ts; photos in src/data/photos.ts.
+// Home (the one page): all copy of the page, one object per section, in page order.
+// Brand, menu and footer links live in src/data/site.ts.
 import type { ComponentProps } from 'astro/types';
-import { alt as photoAlt, face, url as photoUrl } from '../data/photos';
+import { repo } from '../data/site';
 import type HeroPhone from '../sections/hero-phone/HeroPhone.astro';
 import type FeatureTrio from '../sections/feature-trio/FeatureTrio.astro';
 import type MockupSplit from '../sections/mockup-split/MockupSplit.astro';
-import type MediaSplit from '../sections/media-split/MediaSplit.astro';
 import type StatsBand from '../sections/stats-band/StatsBand.astro';
 import type StepsAccordion from '../sections/steps-accordion/StepsAccordion.astro';
-import type PricingDuo from '../sections/pricing-duo/PricingDuo.astro';
-import type TestimonialTrio from '../sections/testimonial-trio/TestimonialTrio.astro';
-import type AppCta from '../sections/app-cta/AppCta.astro';
-import type ContactForm from '../sections/contact-form/ContactForm.astro';
+import type QuoteSingle from '../sections/quote-single/QuoteSingle.astro';
+import type CtaBand from '../sections/cta-band/CtaBand.astro';
 
 export const seo = {};
 
-
 export const hero = {
-  eyebrow: '#1 everyday payments platform',
-  title: ['Money tools', 'for daily life'],
-  text: 'Track spending, pay bills and grow your savings from one calm app. Every account, card and goal sits together, so your money finally makes sense.',
-  cta: { label: 'Try It Free for 14 Days', href: '/pricing' },
-  floatCard: { title: 'Debit', text: 'Safe and simple payments made with a single tap' },
-  avatar: face('tee', 42),
+  eyebrow: 'An iOS prototype, built in the open',
+  title: ['See how your', 'body changes'],
+  text: 'Your devices already measure you every day. Getting Somewhere turns that record into personal baselines, trends across months and years, and figures that say which days they were computed from.',
+  cta: { label: 'Read the vision', href: `${repo}/blob/main/VISION.md` },
+  floatCard: { title: '87 of 90 days', text: 'Every figure carries the coverage behind it' },
 } satisfies ComponentProps<typeof HeroPhone>; // @fill hero-phone
 
-export const features = {
-  id: 'features',
+export const what = {
+  id: 'what',
   layout: 'dot',
-  srTitle: 'What Zippy does for you',
+  srTitle: 'What Getting Somewhere does',
   items: [
     {
+      icon: 'chart',
+      title: 'Your own baselines',
+      text: 'Rolling means and period-over-period comparisons are drawn from your record, not from a round number picked for everybody.',
+    },
+    {
       icon: 'sliders',
-      title: 'Control Spending',
-      text: 'Set budgets for every category and see at a glance where your money goes each week, so overspending never catches you out.',
+      title: 'Months, not mornings',
+      text: 'Weeks, months and years are the default view. A single day is context for the trend around it, never a verdict on it.',
     },
     {
       icon: 'pie',
-      title: 'Check & Pay Bills',
-      text: 'Keep every bill in one list with its due date, then pay it in a tap from any account before late fees start to pile up.',
-    },
-    {
-      icon: 'sliders',
-      title: 'Follow Investments',
-      text: 'Watch your stocks, funds and savings grow in one simple view, with clear charts that show how each holding moved today.',
+      title: 'Gaps stay gaps',
+      text: 'A day your phone never measured is not a day of zero. Unrecorded days are left out of every statistic, and the coverage is always shown.',
     },
   ],
 } satisfies ComponentProps<typeof FeatureTrio>; // @fill feature-trio
 
-export const account = {
-  mockup: 'bank',
+export const metric = {
+  mockup: 'summary',
   tone: 'white',
-  brand: 'Zippy',
-  title: ['Money with a', 'simpler toolkit'],
+  brand: 'Movement',
+  title: ['One metric,', 'read properly'],
+  text: 'Movement is the first metric in the prototype: daily step count, read from Apple Health and summarised the way a careful reader would want it. Resting heart rate, cardiovascular fitness, walking speed and weight follow the same vocabulary.',
   items: [
     {
-      title: 'Track spending and grow savings',
-      text: 'Keep an eye on every purchase and see what remains once your bills are covered.',
+      title: 'A median, with its coverage',
+      text: 'Averages and peaks are computed over the days that were recorded, and the count comes with them.',
     },
     {
-      title: 'See and settle all your bills fast',
-      text: 'Know where your income arrives from and how much leaves each of your accounts.',
+      title: 'Compared against you, earlier',
+      text: 'A twelve-week rolling baseline is the reference, so a change is read against your own history.',
     },
   ],
 } satisfies ComponentProps<typeof MockupSplit>; // @fill mockup-split
 
-export const bills = {
-  title: ['View and handle', 'all bills with ease'],
-  text: 'See every due date in one calm view, pay on time without any stress, and keep a clear record of what you spent each month and where it went.',
-  photo: { src: photoUrl('lounge', 529, 618), alt: photoAlt('lounge') },
-  play: true,
-  checks: ['Connect your bank or card account', 'See your full balance at a glance', 'Live history of every transaction'],
-} satisfies ComponentProps<typeof MediaSplit>; // @fill media-split
-
-export const stats = {
-  srTitle: 'Zippy in numbers',
+export const facts = {
+  srTitle: 'Getting Somewhere in numbers',
   stats: [
-    { value: '36K+', label: 'Happy clients worldwide' },
-    { value: '94%', label: 'Total download growth' },
-    { value: '64K+', label: 'Projects completed in full' },
+    { value: '0', label: 'Accounts, servers and trackers' },
+    { value: '100%', label: 'Of your data stays on the device' },
+    { value: '2 yrs', label: 'Of history read in one view' },
   ],
 } satisfies ComponentProps<typeof StatsBand>; // @fill stats-band
 
-export const steps = {
-  title: ['Begin the app', 'in a few steps'],
-  text: 'Sign up, link your accounts and set your first budget. It only takes minutes, and the app guides you through every step.',
+export const how = {
+  id: 'how',
+  title: ['How it', 'works'],
+  text: 'No logging, no onboarding questionnaire, no goal to pick. The app reads what your phone and watch already record, and gets out of the way.',
   steps: [
     {
-      title: 'Download the app on your phone today',
-      text: "Find Zippy in your phone's app store, install it in seconds and sign up with just your email address and a strong password.",
+      title: 'Give it read access to Apple Health',
+      text: 'One permission request, read-only. Daily totals are reconciled by HealthKit, so a phone and a watch measuring the same walk are not counted twice. Nothing is written back and nothing is uploaded.',
     },
     {
-      title: 'Link your bank and every card account',
-      text: 'Connect your bank and cards through a secure, read-only link, so every payment shows up in one place within a few minutes.',
+      title: 'Your baselines build from your own record',
+      text: 'Rolling means, medians and distributions are computed over the days that carry samples. Missing days are never zero-filled, carried forward or interpolated.',
     },
     {
-      title: 'Set a monthly budget and track it live',
-      text: 'Choose how much to spend on each category, and the app warns you before you go over, so the month ends with money to spare.',
+      title: 'Explore the change, at the scale it happens on',
+      text: 'Move between weeks, months and years, compare a period against the one before it, and see how far the usual range has shifted since you started.',
     },
   ],
 } satisfies ComponentProps<typeof StepsAccordion>; // @fill steps-accordion
 
-export const pricing = {
-  title: ['Simple, fair', 'pricing plans'],
-  text: 'Pick the plan that suits how you manage money today and switch it any time. Every plan comes with the core tools to keep spending in check.',
-  plans: [
-    {
-      name: 'Growth',
-      price: '$199',
-      description: 'Great for growing teams and young startups that want one clear home for their money.',
-      cta: { label: 'Try It Free for 14 Days', href: '/pricing' },
-      featuresTitle: 'Included in plan:',
-      features: ['130+ Ready Blocks', 'Great for Founders, Freelancers', 'Styled with utility CSS', 'Priority Support', 'Ongoing Updates'],
-    },
-    {
-      name: 'Corporate',
-      price: '$399',
-      description: 'Made for larger companies and owners who need full control of every team account.',
-      cta: { label: 'Try It Free for 14 Days', href: '/pricing' },
-      featuresTitle: 'Included in plan:',
-      features: ['130+ Ready Blocks', 'Great for Founders, Freelancers', 'Styled with utility CSS', 'Priority Support', 'Ongoing Updates'],
-    },
-  ],
-} satisfies ComponentProps<typeof PricingDuo>; // @fill pricing-duo
-
-export const testimonials = {
-  id: 'reviews',
-  title: ['Trusted for everyday money'],
+export const principles = {
+  id: 'principles',
+  layout: 'tile',
+  srTitle: 'Principles',
   items: [
     {
-      quote:
-        'I really enjoy apps that make my days lighter! Everything I need sits in one place, and that keeps our whole team better organized and focused on users.',
-      name: 'Daniel Brooks',
-      role: 'Project Manager at Corelane',
-      avatar: { src: face('glasses', 90), alt: photoAlt('glasses') },
+      icon: 'chart',
+      title: 'Understanding over optimisation',
+      text: 'No streaks, badges, rings or confetti. Curiosity is the point; there is no score to keep.',
     },
     {
-      quote:
-        'What I like most is having it all in one spot: I can send emails and texts, run a live chat, and show pop-ups and push alerts across my website and on each page.',
-      name: 'Marcus Hale',
-      role: 'Founder at Mindloop',
-      avatar: { src: face('beardBlue', 90), alt: photoAlt('beardBlue') },
+      icon: 'bolt',
+      title: 'Useful without upkeep',
+      text: 'Everything works from data the device already collects. Manual logging is never required.',
     },
     {
-      quote:
-        'Simple to learn and quick to set up. I can give live help to the people on my site the moment they ask. It also connects with lots of tools.',
-      name: 'Owen Carter',
-      role: 'UX Lead at Brightfold',
-      avatar: { src: face('curly', 90), alt: photoAlt('curly') },
+      icon: 'apps',
+      title: 'Private by design',
+      text: 'Local-first, with no accounts and no analytics. Your health record stays on your phone.',
     },
   ],
-} satisfies ComponentProps<typeof TestimonialTrio>; // @fill testimonial-trio
+} satisfies ComponentProps<typeof FeatureTrio>; // @fill feature-trio
 
-export const app = {
-  title: ['A brighter future', 'for your finances'],
-  text: 'Manage spending, savings and bills from one simple app built for real life. Get set up in minutes and see your whole money picture right away.',
-  stores: [
-    { kicker: 'Download on the', label: 'App Shelf', href: '#', icon: 'download' },
-    { kicker: 'Get it on', label: 'Store Hub', href: '#', icon: 'bag' },
-  ],
-  rating: { title: 'Loved by 50k+ customers', score: '4.4/5', reviews: '3,841 Reviews', stars: 5 },
-  photo: { src: photoUrl('phoneWall', 706, 752), alt: photoAlt('phoneWall') },
-} satisfies ComponentProps<typeof AppCta>; // @fill app-cta
+export const quote = {
+  quote:
+    'The aim is not to tell people how fit they should be. It is to give them better instruments for understanding where they have been, how they are changing, and what their bodies are becoming capable of.',
+} satisfies ComponentProps<typeof QuoteSingle>; // @fill quote-single
 
-export const contact = {
-  id: 'contact',
-  title: ['Contact Us'],
-  text: 'Zippy hands you the blocks and parts you need to launch a polished site, product page or admin dashboard for any SaaS.',
-  form: {
-    name: 'Name',
-    email: 'Email',
-    message: 'Message',
-    submit: 'Send',
-    nameError: 'Please enter your name.',
-    emailError: 'Please enter a valid email address.',
-    messageError: 'Please write a message of at least 10 characters.',
-    success: 'Thanks! Your message is on its way. We will reply within one working day.',
-  },
-} satisfies ComponentProps<typeof ContactForm>; // @fill contact-form
+export const cta = {
+  title: ['Built in the', 'open'],
+  text: 'An early prototype: one metric, a handful of screens, and a vision document that is longer than the feature list. The code, the architecture notes and the reasoning are all public while it takes shape.',
+  cta: { label: 'View the repository', href: repo },
+  note: 'SwiftUI · Swift Charts · HealthKit · no accounts, no backend',
+} satisfies ComponentProps<typeof CtaBand>; // @fill cta-band

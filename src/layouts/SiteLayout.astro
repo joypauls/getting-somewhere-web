@@ -1,10 +1,8 @@
 ---
 /**
  * Site shell used by every page: the header, the page's sections and the
- * footer. Both read src/data/site.ts through src/lib/nav.ts.
- * - `headerTone="dark"` for a page whose first section is purple or dark.
- * - `footer` picks the footer layout (simple, contact, dark or columns) and
- *   passes its extra content; see src/sections/site-footer/.
+ * footer. Both read src/data/site.ts through src/lib/nav.ts. `footer` can
+ * override any of the footer's props; see src/sections/site-footer/.
  */
 import type { ComponentProps } from 'astro/types';
 import BaseLayout from './BaseLayout.astro';
@@ -19,16 +17,15 @@ export interface Props {
   imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
-  headerTone?: 'light' | 'dark';
-  /** Footer layout and its extra content (merged over the site-wide footer props). */
+  /** Footer props merged over the site-wide ones. */
   footer?: Partial<ComponentProps<typeof SiteFooter>>;
 }
 
-const { headerTone = 'light', footer = {}, ...seo } = Astro.props;
+const { footer = {}, ...seo } = Astro.props;
 ---
 
 <BaseLayout {...seo}>
-  <SiteHeader slot="header" tone={headerTone} {...getHeaderProps(Astro.url.pathname)} />
+  <SiteHeader slot="header" {...getHeaderProps(Astro.url.pathname)} />
   <slot />
   <SiteFooter slot="footer" {...getFooterProps()} {...footer} />
 </BaseLayout>

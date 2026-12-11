@@ -8,13 +8,11 @@
  *
  * Styling is Tailwind utilities only; every layout is a literal class map in
  * variants.ts. Colours and fonts read the theme tokens with a fallback, so the
- * section also works in a project without them. SectionMotion.tsx (a React
- * island, client:idle) fades the items in from 60px lower, one after another;
- * without JavaScript they simply show.
+ * section also works in a project without them. The items fade in from 28px
+ * lower with the page-wide scroll entrances; without JavaScript they simply
+ * show.
  */
-import SectionMotion from './SectionMotion';
 import FeatureIcon from './FeatureIcon.astro';
-import { motion } from './motion-classes';
 import { layouts, type Layout } from './variants';
 import { defaultItems } from './content';
 import type { IconName } from './icons';
@@ -48,8 +46,8 @@ const ItemTitle = titleLevel;
 ---
 
 <section
-  class:list={['font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#0c1523)', look.root, className]}
-  data-section="zippy-feature-trio"
+  class:list={['font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#171226)', look.root, className]}
+  data-section="gs-feature-trio"
   data-layout={layout}
   id={id}
 >
@@ -58,7 +56,7 @@ const ItemTitle = titleLevel;
     <ul class:list={['m-0 list-none p-0', look.list]}>
       {
         items.map((f) => (
-          <li class:list={[look.item, motion.rise]} data-item="feature" data-enter data-stagger="features">
+          <li class:list={[look.item]} data-item="feature" data-enter>
             <FeatureIcon kind={look.icon} name={f.icon} />
             <div class={look.body}>
               <ItemTitle class={look.title}>{f.title}</ItemTitle>
@@ -69,5 +67,4 @@ const ItemTitle = titleLevel;
       }
     </ul>
   </div>
-  <SectionMotion client:idle />
 </section>

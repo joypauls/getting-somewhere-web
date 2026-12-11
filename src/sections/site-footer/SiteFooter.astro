@@ -37,7 +37,7 @@ export interface Props {
   brand?: string;
   /** Logo link target. */
   homeHref?: string;
-  /** Logo image URL; without it the built-in Zippy mark is drawn. */
+  /** Logo image URL; without it the built-in mark is drawn. */
   logoSrc?: string | null;
   /** Short line under the logo; empty hides it. */
   blurb?: string;
@@ -52,7 +52,7 @@ export interface Props {
 }
 
 const {
-  brand = 'Zippy',
+  brand = 'Getting Somewhere',
   homeHref = '/',
   logoSrc = null,
   blurb = defaultBlurb,
@@ -63,17 +63,17 @@ const {
 } = Astro.props;
 
 const focusRing =
-  'focus-visible:rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4c3cff)';
+  'focus-visible:rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#5b3f96)';
 ---
 
 <footer
-  class:list={['bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#0c1523)', className]}
-  data-section="zippy-site-footer"
+  class:list={['bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#171226)', className]}
+  data-section="gs-site-footer"
 >
   <div class="mx-auto w-[min(78.75rem,100%_-_3.75rem)] pt-[3.75rem] pb-[3.75rem] min-[810px]:w-[min(78.75rem,100%_-_5.25rem)] min-[810px]:pt-[6.875rem] min-[810px]:pb-[3.9375rem]">
     <div class="grid gap-[2.5625rem] min-[810px]:gap-[3.75rem] min-[1200px]:grid-cols-[20.25rem_1fr] min-[1200px]:gap-[11.0625rem]">
       <div>
-        <a class:list={['flex w-fit text-(--color-ink,#0c1523) no-underline', focusRing]} href={homeHref} aria-label={`${brand} home`}>
+        <a class:list={['flex w-fit text-(--color-ink,#171226) no-underline', focusRing]} href={homeHref} aria-label={`${brand} home`}>
           {logoSrc ? <img class="block h-8 w-auto" src={logoSrc} alt="" height="32" /> : <Logo brand={brand} />}
         </a>
         {blurb && <p class="mx-0 mt-[1.875rem] mb-0 max-w-[20.25rem] text-[1rem] leading-[1.6]">{blurb}</p>}
@@ -84,7 +84,7 @@ const focusRing =
                 <li class="m-0">
                   <a
                     class:list={[
-                      'grid size-7 place-items-center rounded-full bg-(--color-surface,#f5f7f9) text-(--color-ink,#0c1523) no-underline [transition:background-color_0.2s,color_0.2s] hover:bg-(--color-accent,#4c3cff) hover:text-(--color-accent-ink,#ffffff)',
+                      'grid size-7 place-items-center rounded-full bg-(--color-surface,#f6f4f9) text-(--color-ink,#171226) no-underline [transition:background-color_0.2s,color_0.2s] hover:bg-(--color-accent,#5b3f96) hover:text-(--color-accent-ink,#ffffff)',
                       focusRing,
                     ]}
                     href={s.href}
@@ -104,13 +104,13 @@ const focusRing =
         {
           columns.map((col) => (
             <div>
-              <h2 class="m-0 text-[1rem] leading-[1.6] font-semibold tracking-[-0.01875rem] text-(--color-ink,#0c1523)">{col.title}</h2>
+              <h2 class="m-0 text-[1rem] leading-[1.6] font-semibold tracking-[-0.01875rem] text-(--color-ink,#171226)">{col.title}</h2>
               <ul class="mx-0 mt-[1.9375rem] mb-0 grid list-none gap-[0.9375rem] p-0 min-[810px]:mt-[2rem] min-[810px]:gap-[1.75rem]">
                 {col.links.map((l) => (
                   <li class="m-0">
                     <a
                       class:list={[
-                        'text-[1rem] leading-[1.6] font-medium tracking-[-0.01875rem] text-(--color-ink-muted,#3b4147) no-underline [transition:color_0.2s] hover:text-(--color-accent,#4c3cff)',
+                        'text-[1rem] leading-[1.6] font-medium tracking-[-0.01875rem] text-(--color-ink-muted,#3c3550) no-underline [transition:color_0.2s] hover:text-(--color-accent,#5b3f96)',
                         focusRing,
                       ]}
                       href={l.href}
@@ -125,7 +125,7 @@ const focusRing =
         }
       </nav>
     </div>
-    <div class="mt-[2.5rem] h-px bg-(--color-line,#e6e9ee) min-[810px]:mt-[6rem]" aria-hidden="true"></div>
-    <p class="mx-0 mt-[2.5625rem] mb-0 text-center text-[1rem] leading-[1.6] tracking-[-0.01875rem] text-(--color-ink-muted,#3b4147)">{copyright}</p>
+    <div class="mt-[2.5rem] h-px bg-(--color-line,#e7e2ee) min-[810px]:mt-[6rem]" aria-hidden="true"></div>
+    <p class="mx-0 mt-[2.5625rem] mb-0 text-center text-[1rem] leading-[1.6] tracking-[-0.01875rem] text-(--color-ink-muted,#3c3550)">{copyright}</p>
   </div>
 </footer>

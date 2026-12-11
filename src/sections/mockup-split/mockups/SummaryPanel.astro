@@ -1,0 +1,81 @@
+---
+/**
+ * Metric summary panel: a grey panel (491 × 564) holding a dark figure card
+ * (metric name, a small bar sparkline, coverage and the period median) and two
+ * note rows under it. Drawn in HTML/SVG; decorative, so the caller sets
+ * aria-hidden. The figures are invented sample data.
+ */
+export interface Props {
+  /** Metric name printed on the card. */
+  brand?: string;
+}
+
+const { brand = 'Movement' } = Astro.props;
+
+/** Twelve weekly means, as fractions of the tallest, for the card's sparkline. */
+const spark = [0.52, 0.47, 0.61, 0.58, 0.66, 0.54, 0.71, 0.68, 0.79, 0.74, 0.88, 0.95];
+
+const rows = [
+  { icon: 'trend', text: 'Baseline up 4% since September', meta: '12-week rolling mean' },
+  { icon: 'gap', text: '3 days carry no recording', meta: 'Left out of every figure' },
+] as const;
+---
+
+<div class="relative h-[564px] w-[491px] rounded-(--radius-panel,20px) bg-(--color-surface,#f6f4f9) px-[41px] pt-[36px] font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#171226)">
+  <div class="flex items-baseline justify-between">
+    <p class="m-0 text-[22px] leading-[28px] font-semibold tracking-[-0.3px]">Last 90 days</p>
+    <p class="m-0 text-[14px] leading-[20px] text-(--color-ink-soft,#675f7a)">Daily step count</p>
+  </div>
+  <div class="relative mt-[43px] h-[228px] w-[409px] overflow-hidden rounded-[16px] bg-(--color-ink,#171226) text-(--color-accent-ink,#ffffff)">
+    <p class="absolute top-[30px] left-[33px] m-0 text-[24px] leading-[30px] font-bold tracking-[-0.5px]">{brand}</p>
+    <svg class="absolute top-[84px] right-[33px] left-[33px]" width="343" height="56" viewBox="0 0 343 56" preserveAspectRatio="none">
+      {
+        spark.map((v, i) => (
+          <rect
+            class="fill-(--color-accent-light,#c3b2e8)"
+            x={i * 29}
+            y={56 - v * 56}
+            width="17"
+            height={v * 56}
+            rx="3"
+            opacity={0.45 + i * 0.05}
+          />
+        ))
+      }
+    </svg>
+    <dl class="absolute inset-x-[33px] bottom-[30px] m-0 flex items-end justify-between">
+      <div>
+        <dt class="text-[16px] leading-[22px] font-light text-[color-mix(in_srgb,var(--color-accent-ink,#ffffff)_82%,var(--color-ink,#171226))]">Days recorded</dt>
+        <dd class="m-0 mt-[12px] text-[28px] leading-[34px] font-bold tracking-[-0.5px]">87 of 90</dd>
+      </div>
+      <div class="pr-[7px] text-right">
+        <dt class="text-[16px] leading-[22px] font-light text-[color-mix(in_srgb,var(--color-accent-ink,#ffffff)_82%,var(--color-ink,#171226))]">Median day</dt>
+        <dd class="m-0 mt-[12px] text-[28px] leading-[34px] font-bold tracking-[-0.5px]">7,412</dd>
+      </div>
+    </dl>
+  </div>
+  <ul class="m-0 mt-[38px] list-none divide-y divide-(--color-line,#e7e2ee) px-[29px]">
+    {
+      rows.map((row) => (
+        <li class="flex items-start gap-[16px] py-[21px] first:pt-0" data-item="row">
+          <span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-[8px] bg-(--color-bg,#ffffff) text-(--color-accent,#5b3f96)">
+            {row.icon === 'trend' ? (
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16.5 10 10l4 3.5 6-7M15 6.5h5v5" />
+              </svg>
+            ) : (
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M4 18V9M9 18v-5M20 18V6" />
+                <path d="M14.5 18v-4" stroke-dasharray="2 3" />
+              </svg>
+            )}
+          </span>
+          <span class="pt-[2px]">
+            <span class="block text-[18px] leading-[26px] font-medium tracking-[-0.3px]">{row.text}</span>
+            <span class="block text-[13px] leading-[20px] text-(--color-ink-soft,#675f7a)">{row.meta}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -4,7 +4,7 @@
  */
 
 /** Which product mockup the section draws (each lives in ./mockups/). */
-export type MockupKind = 'bank' | 'jobs' | 'candidates' | 'trial';
+export type MockupKind = 'summary';
 
 /** A check-marked item: a short title and one sentence. */
 export interface CheckItem {
@@ -17,15 +17,15 @@ export interface Link {
   href: string;
 }
 
-export const defaultTitle = ['Money with a', 'simpler toolkit'];
+export const defaultTitle = ['One metric,', 'read properly'];
 
 export const defaultItems: CheckItem[] = [
   {
-    title: 'Track spending and grow savings',
-    text: 'Keep an eye on every purchase and see what remains once your bills are covered.',
+    title: 'Figures carry their coverage',
+    text: 'Every statistic says how many days of the period were actually recorded.',
   },
   {
-    title: 'See and settle all your bills fast',
-    text: 'Know where your income arrives from and how much leaves each of your accounts.',
+    title: 'Compared against your own record',
+    text: 'The reference is your rolling baseline, not a round number picked for everyone.',
   },
 ];

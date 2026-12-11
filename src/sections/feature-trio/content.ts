@@ -1,23 +1,23 @@
 /**
- * Sample content for the feature trio (the Home 01 row). Pages pass their own
- * props; these defaults only make <FeatureTrio /> render on its own.
+ * Sample content for the feature trio. Pages pass their own props; these
+ * defaults only make <FeatureTrio /> render on its own.
  */
 import type { Feature } from './FeatureTrio.astro';
 
 export const defaultItems: Feature[] = [
   {
+    icon: 'chart',
+    title: 'Your own baselines',
+    text: 'Rolling means and period-over-period comparisons are drawn from your record, not from a round number picked for everybody.',
+  },
+  {
     icon: 'sliders',
-    title: 'Control Spending',
-    text: 'Set budgets for every category and see at a glance where your money goes each week, so overspending never catches you out.',
+    title: 'Months, not mornings',
+    text: 'Weeks, months and years are the default view. A single day is context for the trend around it, never a verdict on it.',
   },
   {
     icon: 'pie',
-    title: 'Check & Pay Bills',
-    text: 'Keep every bill in one list with its due date, then pay it in a tap from any account before late fees start to pile up.',
-  },
-  {
-    icon: 'sliders',
-    title: 'Follow Investments',
-    text: 'Watch your stocks, funds and savings grow in one simple view, with clear charts that show how each holding moved today.',
+    title: 'Gaps stay gaps',
+    text: 'A day your phone never measured is not a day of zero. Unrecorded days are left out of every statistic, and the coverage is always shown.',
   },
 ];

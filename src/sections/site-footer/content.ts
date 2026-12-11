@@ -5,42 +5,26 @@
  */
 import type { FooterColumn, Social } from './SiteFooter.astro';
 
-export const defaultBlurb = 'Zippy hands you the sections and parts you need to launch a polished modern website.';
+export const defaultBlurb = 'An early prototype, built in the open. Your health data never leaves your phone.';
 
 export const defaultColumns: FooterColumn[] = [
   {
-    title: 'Company',
+    title: 'The app',
     links: [
-      { label: 'Overview', href: '/' },
-      { label: 'Product', href: '/product' },
-      { label: 'Stories', href: '/case-study' },
-      { label: 'Contact', href: '/#contact' },
+      { label: 'What it does', href: '/#what' },
+      { label: 'How it works', href: '/#how' },
+      { label: 'Principles', href: '/#principles' },
     ],
   },
   {
-    title: 'Explore',
+    title: 'Project',
     links: [
-      { label: 'Features', href: '/#features' },
-      { label: 'Plans', href: '/pricing' },
-      { label: 'Compare Plans', href: '/pricing#compare' },
-      { label: 'Reviews', href: '/#reviews' },
-    ],
-  },
-  {
-    title: 'Get Started',
-    links: [
-      { label: 'Free Trial', href: '/pricing' },
-      { label: 'Read A Story', href: '/case-study' },
-      { label: 'Talk To Us', href: '/#contact' },
+      { label: 'Repository', href: 'https://github.com/joypauls/getting-somewhere' },
+      { label: 'Vision', href: 'https://github.com/joypauls/getting-somewhere/blob/main/VISION.md' },
     ],
   },
 ];
 
-export const defaultSocials: Social[] = [
-  { label: 'X', href: 'https://x.com/', icon: 'x' },
-  { label: 'Facebook', href: 'https://www.facebook.com/', icon: 'facebook' },
-  { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'instagram' },
-  { label: 'GitHub', href: 'https://github.com/', icon: 'github' },
-];
+export const defaultSocials: Social[] = [{ label: 'GitHub', href: 'https://github.com/joypauls/getting-somewhere', icon: 'github' }];
 
-export const defaultCopyright = '© 2024 Zippy. Every right reserved, made with care worldwide.';
+export const defaultCopyright = '© 2026 Getting Somewhere. A personal project.';
